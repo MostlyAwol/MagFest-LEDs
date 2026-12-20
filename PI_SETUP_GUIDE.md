@@ -597,7 +597,7 @@ sudo cp -a /etc/systemd/system/runled.service.d/10-site.conf /root/runled-site.b
 sudo tee /etc/systemd/system/runled.service.d/10-site.conf >/dev/null <<EOF
 [Service]
 Environment="MAGFEST_PYTHON=/home/magfest/venv/bin/python"
-Environment="MAGFEST_DOWNLOAD_URL=$RELEASE_URL"
+Environment="MAGFEST_DOWNLOAD_URL=https://raw.githubusercontent.com/MostlyAwol/MagFest-LEDs/main/magfest_led.py"
 ExecStart=
 ExecStart=/home/magfest/runled.sh
 EOF

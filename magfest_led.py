@@ -28,7 +28,7 @@ Session = None  # Hardware dependencies are loaded in main(), not on import.
 # Commands use UDP, including LAN broadcasts.
 PORT = 42424
 HOST = ''
-version = "3.2026.10.21"
+version = "3.2026.12.20"
 MAX_LENGTH = 4096
 last_percent = -1
 last_scale = 0
@@ -37,8 +37,8 @@ hostname = socket.gethostname()
 
 switch_ip = None
 #switch_mib = "1.3.6.1.2.1.2.2.1.10.2" #Quanta Switches wrong one though...
-switch_mib = "1.3.6.1.2.1.2.2.1.10.49" #SHould be the real port to monitor!!!
-#switch_mib = "1.3.6.1.2.1.2.2.1.10.6" #UDR7 Port 4
+#switch_mib = "1.3.6.1.2.1.2.2.1.10.49" #SHould be the real port to monitor!!!
+switch_mib = "1.3.6.1.2.1.2.2.1.10.44" #UDR7 Port 4
 
 #LED Defaults?
 max_speed = 250

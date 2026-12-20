@@ -158,6 +158,7 @@ sudo apt full-upgrade -y
 sudo apt install -y python3 python3-venv python3-pip python3-dev build-essential \
   git curl wget ca-certificates file lldpd snmp libsnmp-dev python3-easysnmp \
   libgpiod-dev python3-libgpiod avahi-daemon
+sudo apt install --upgrade python3-setuptools  
 sudo systemctl enable --now lldpd
 sudo systemctl enable --now ssh
 sudo reboot
@@ -368,12 +369,12 @@ Do not assume physical port 49 is SNMP interface index 49.
 Use your actual values in this Pi-shell example:
 
 ```bash
-SWITCH_IP='192.168.1.10'
+SWITCH_IP='192.168.1.1'
 COMMUNITY='public'
 snmpget -v2c -c "$COMMUNITY" -t 2 -r 0 "$SWITCH_IP" .1.3.6.1.2.1.1.3.0
 snmpwalk -v2c -c "$COMMUNITY" -t 2 -r 0 -On "$SWITCH_IP" .1.3.6.1.2.1.31.1.1.1.1
 snmpwalk -v2c -c "$COMMUNITY" -t 2 -r 0 -On "$SWITCH_IP" .1.3.6.1.2.1.2.2.1.2
-snmpget -v2c -c "$COMMUNITY" -t 2 -r 0 "$SWITCH_IP" .1.3.6.1.2.1.31.1.1.1.6.49
+snmpget -v2c -c "$COMMUNITY" -t 2 -r 0 "$SWITCH_IP"      .1.3.6.1.2.1.31.1.1.1.6.44
 ```
 
 The walks report interface names/descriptions with their indexes. Replace the
@@ -474,8 +475,7 @@ If discovery needs an override, use this form instead, with your real address,
 interface name, and OID:
 
 ```bash
-sudo /home/magfest/venv/bin/python -u /home/magfest/magfest_led.py \
-  --interface eth0 --switch 192.168.1.10 --oid 1.3.6.1.2.1.31.1.1.1.6.49
+sudo /home/magfest/venv/bin/python -u /home/magfest/magfest_led.py --oid 1.3.6.1.2.1.31.1.1.1.6.44
 ```
 
 For a different SNMP community, set `MAGFEST_SNMP_COMMUNITY` through `sudo env`
